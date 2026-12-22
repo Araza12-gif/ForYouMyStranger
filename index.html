@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Conversation With You ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg,#fbe9e8,#f7dce4,#fff4ed);
+    font-family: 'Poppins',sans-serif;
+    color: #795963;
+    overflow-x: hidden;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    bottom: -30px;
+    color: #d99cac;
+    opacity: .5;
+    animation: float 9s linear forwards;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 18px;
+    position: relative;
+    z-index: 1;
+}
+
+.top {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.top small {
+    letter-spacing: 3px;
+    font-size: 10px;
+    color: #bb8995;
+}
+
+.top h1 {
+    font-family: 'Dancing Script',cursive;
+    font-size: 42px;
+    margin-top: 10px;
+    color: #ae7182;
+}
+
+.card {
+    background: rgba(255,250,247,.96);
+    width: 100%;
+    max-width: 470px;
+    padding: 35px 28px;
+    border-radius: 20px;
+    box-shadow: 0 15px 50px rgba(150,90,110,.13);
+    text-align: center;
+    border: 1px solid #f0d7d9;
+    animation: appear .8s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.emoji {
+    font-size: 45px;
+    margin-bottom: 18px;
+}
+
+.question {
+    font-family: 'Playfair Display',serif;
+    font-size: 23px;
+    line-height: 1.5;
+    color: #895c68;
+    margin-bottom: 12px;
+}
+
+.description {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #ad8990;
+    margin-bottom: 25px;
+}
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.choice {
+    background: #f8e8eb;
+    border: 1px solid #edcbd2;
+    border-radius: 30px;
+    padding: 13px 17px;
+    font-family: 'Poppins',sans-serif;
+    font-size: 12px;
+    color: #986b78;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.choice:hover {
+    background: #eabdc9;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.response {
+    display: none;
+    margin-top: 25px;
+    padding: 18px;
+    background: #fff0f1;
+    border-radius: 14px;
+    animation: appear .5s ease;
+}
+
+.response p {
+    font-size: 13px;
+    line-height: 1.9;
+    color: #976a77;
+}
+
+.next {
+    display: none;
+    border: none;
+    background: #bd8191;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 30px;
+    margin-top: 20px;
+    font-family: 'Poppins',sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.next:hover {
+    background: #a9697d;
+    transform: scale(1.04);
+}
+
+.progress {
+    width: 100%;
+    height: 4px;
+    background: #f2e1e3;
+    border-radius: 10px;
+    margin-top: 28px;
+    overflow: hidden;
+}
+
+.bar {
+    width: 0%;
+    height: 100%;
+    background: #c98b9b;
+    transition: .5s;
+}
+
+.footer {
+    font-family: 'Dancing Script',cursive;
+    font-size: 19px;
+    color: #bd8491;
+    margin-top: 25px;
+}
+
+.final-text {
+    font-family: 'Playfair Display',serif;
+    font-size: 15px;
+    line-height: 2;
+    color: #89636c;
+    text-align: left;
+}
+
+.final-text p {
+    margin-bottom: 17px;
+}
+
+.final-love {
+    font-family: 'Dancing Script',cursive;
+    font-size: 29px;
+    text-align: center;
+    color: #bd8191;
+    margin-top: 25px;
+}
+
+@media(max-width:480px) {
+    .top h1 {font-size:35px;}
+    .card {padding:28px 20px;}
+    .question {font-size:21px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="background" id="background"></div>
+
+<div class="container">
+
+    <div class="top">
+        <small>A LITTLE CONVERSATION</small>
+        <h1>Hey, My Favorite Person ♡</h1>
+    </div>
+
+    <div class="card" id="card">
+
+        <div class="emoji" id="emoji">💌</div>
+
+        <h2 class="question" id="question">
+            Hai, manusia favorit akuhh! How are u today
+        </h2>
+
+        <p class="description" id="description">
+            Sebelum baca sesuatu dari aku, jawab beberapa
+            pertanyaan kecil yaw! Hehe.
+        </p>
+
+        <div class="options" id="options">
+            <button class="choice" onclick="start()">
+                Okeee, lets goo ♡
+            </button>
+        </div>
+
+        <div class="response" id="response">
+            <p id="responseText"></p>
+        </div>
+
+        <button class="next" id="next" onclick="nextQuestion()">
+            Lanjut, sayang ♡
+        </button>
+
+        <div class="progress">
+            <div class="bar" id="bar"></div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        made with a little love, just for you ♡
+    </div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+emoji:"🥺",
+question:"Pertama, aku mau tanya...",
+description:"Jawab jujur yoo. Mau nanyaaa hamm, Kamu kangen aku ga?.",
+answers:[
+["Kangen banget","Kangen banget dong!","CIEEE ketahuan! Sini peluk jauh dulu. Aku juga kangen kamu, banyak malah. ♡"],
+["Dikit aja hehe","Dikit katanya? Hmmm, kayaknya perlu aku peluk biar kangennya nambah. 😤"],
+["Nggak ah!","YAHHH! Padahal aku udah kangen dari tadi. Jahat banget sih kamu. Tapi yaudah, aku tetap sayang. 😭"]
+]
+},
+
+{
+emoji:"💕",
+question:"Kalau boleh jujur...",
+description:"Dari semua hal kecil tentang kita, apa yang paling kamu rindukan?",
+answers:[
+["Obrolan random kita","Hahaha, aku juga! Kadang topiknya nggak jelas, tapi orangnya selalu bikin nyaman."],
+["Saling ganggu dan bercanda","NAHHH! Berarti kita harus mempertahankan tradisi ganggu-mengganggu ini. Jangan pensiun ya! 🤣"],
+["Perhatian kecil kita","Ternyata hal sederhana bisa jadi sesuatu yang paling dirindukan, ya? Aku juga suka itu."]
+]
+},
+
+{
+emoji:"🤏🏻",
+question:"Sekarang pertanyaan penting!",
+description:"Kalau aku tiba-tiba manja dan cerewet lagi, gimana?",
+answers:[
+["Boleh dong, malah suka","YEAYYY! Berarti aku boleh lanjut jadi perempuan paling cerewet di notifikasi kamu. Hehe."],
+["Asal jangan berlebihan","Siap, bos! Aku akan berusaha manja dengan takaran yang pas. Tapi kalau kangen, susah janji. 🤭"],
+["Hmmm, lihat nanti","Baiklah, aku akan mengajukan proposal resmi untuk mendapatkan izin manja. 😭"]
+]
+},
+
+{
+emoji:"🌷",
+question:"Kalau suatu hari kita ketemu lagi...",
+description:"Aku penasaran, kira-kira apa yang bakal kamu lakukan?",
+answers:[
+["Senyum terus peluk kamu","Aduhhh, jangan bikin aku membayangkan terlalu jauh dong. Tapi kayaknya aku bakal senyum duluan. 🥹"],
+["Ngobrol seperti biasa","Aku suka jawaban ini. Nggak harus selalu ada hal besar, yang sederhana juga bisa berarti."],
+["Malah salting","WKWKWK! Yaudah, nanti kita sama-sama salting. Jangan cuma aku yang malu ya!"]
+]
+},
+
+{
+emoji:"🤍",
+question:"Satu pertanyaan terakhir...",
+description:"Kalau suatu saat hati kita sudah sama-sama siap, mau nggak mencoba lagi dengan cara yang lebih baik?",
+answers:[
+["Mau, kita coba lagi","Aamiin. Semoga kalau waktunya tiba, kita sudah lebih dewasa dan bisa saling menjaga."],
+["Pelan-pelan aja ya","Iya, aku juga nggak mau buru-buru. Yang penting kita sama-sama jujur dan saling menghargai."],
+["Aku belum tahu","Nggak apa-apa. Kamu nggak harus punya semua jawaban sekarang. Terima kasih sudah mau ngobrol sama aku. ♡"]
+]
+}
+
+];
+
+let current = 0;
+
+function showQuestion() {
+
+    const q = questions[current];
+
+    document.getElementById("emoji").innerHTML = q.emoji;
+    document.getElementById("question").innerHTML = q.question;
+    document.getElementById("description").innerHTML = q.description;
+
+    document.getElementById("response").style.display = "none";
+    document.getElementById("next").style.display = "none";
+
+    const options = document.getElementById("options");
+    options.innerHTML = "";
+
+    q.answers.forEach((answer,index)=> {
+
+        const button = document.createElement("button");
+
+        button.className = "choice";
+        button.innerHTML = answer[0];
+
+        button.onclick = () => choose(answer,index);
+
+        options.appendChild(button);
+
+    });
+
+    document.getElementById("bar").style.width =
+        ((current + 1) / questions.length * 100) + "%";
+
+}
+
+function start() {
+    current = 0;
+    showQuestion();
+}
+
+function choose(answer,index) {
+
+    const response = document.getElementById("response");
+    const text = document.getElementById("responseText");
+    const next = document.getElementById("next");
+
+    document.getElementById("options").style.display = "none";
+
+    text.innerHTML = answer[1] === "Kangen banget dong!"
+        ? answer[2]
+        : answer[1] + "<br><br>" + answer[2];
+
+    response.style.display = "block";
+    next.style.display = "inline-block";
+
+    if(current === questions.length - 1) {
+        next.innerHTML = "Ada satu hal lagi... 💌";
+    }
+
+}
+
+function nextQuestion() {
+
+    if(current < questions.length - 1) {
+
+        current++;
+
+        document.getElementById("options").style.display = "flex";
+
+        showQuestion();
+
+    } else {
+
+        showFinal();
+
+    }
+
+}
+
+function showFinal() {
+
+    document.getElementById("emoji").innerHTML = "💗";
+
+    document.getElementById("question").innerHTML =
+        "Hehe, makasih udah jawab semuanya!";
+
+    document.getElementById("description").innerHTML =
+        "Sekarang giliran aku yang mau ngomong sesuatu...";
+
+    document.getElementById("options").style.display = "none";
+    document.getElementById("response").style.display = "none";
+    document.getElementById("next").style.display = "none";
+
+    document.getElementById("bar").style.width = "100%";
+
+    const final = document.createElement("div");
+
+    final.className = "final-text";
+
+    final.innerHTML = `
+        <p>
+        Sayang, sebenernya gua seneng banget kita masih bisa
+        ngobrol sampai sekarang. Rasanya ada bagian kecil
+        dari hari gua yang kembali menyenangkan karena masih
+        bisa cerita, bercanda, dan tahu kabar lu lagi.
+        </p>
+
+        <p>
+        Gua tahu lu belum siap buat mulai lagi, dan gua nggak
+        mau memaksa. Kita jalanin pelan-pelan aja, ya?
+        Nggak perlu buru-buru. Kita ngobrol, ketawa,
+        saling cerita, dan saling nemenin kalau lagi senggang.
+        </p>
+
+        <p>
+        Tapi boleh ya gua tetap manja?
+        Tetap nanyain lu udah makan atau belum,
+        cerita hal-hal random, tiba-tiba bilang kangen,
+        atau sesekali ngambek kalau lu cuekin?
+        Hehehe, namanya juga gua. 😭
+        </p>
+
+        <p>
+        Jujur, gua masih pengin lu.
+        Gua belum punya keinginan buat kenal orang lain.
+        Gua masih ingin jadi orang yang lu cari,
+        yang lu ajak cerita, dan yang bisa bikin hari lu
+        sedikit lebih menyenangkan.
+        </p>
+
+        <p>
+        Kalau suatu hari hati lu sudah siap,
+        semoga masih ada ruang buat kita mencoba lagi.
+        Bukan untuk mengulang semua yang pernah terjadi,
+        tapi untuk membuat cerita baru yang lebih baik.
+        </p>
+
+        <p>
+        Gua nggak minta janji apa-apa sekarang.
+        Gua cuma mau lu tahu kalau sampai hari ini,
+        gua masih menyimpan banyak sayang buat lu.
+        </p>
+
+        <div class="final-love">
+            I still choose you, silly. ♡
+            <br>
+            Banyak-banyak sayang dari gua.
+        </div>
+    `;
+
+    document.getElementById("card").appendChild(final);
+
+}
+
+
+// FLOATING HEARTS
+
+function createHeart() {
+
+    const heart = document.createElement("span");
+
+    heart.className = "heart";
+    heart.innerHTML = Math.random() > .5 ? "♡" : "♥";
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (12 + Math.random()*20) + "px";
+    heart.style.animationDuration = (6 + Math.random()*6) + "s";
+
+    document.getElementById("background").appendChild(heart);
+
+    setTimeout(()=>heart.remove(),12000);
+
+}
+
+setInterval(createHeart,600);
+
+</script>
+
+</body>
+</html>
